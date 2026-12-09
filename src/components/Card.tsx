@@ -22,7 +22,7 @@ export default function Card({ title, subtitle, href, onClick }: CardProps) {
         background: bg,
         color: '#fff',
         boxShadow: shadow,
-        transform: pressed ? 'translateY(2px) scale(0.98)' : 'scale(1)',
+        transform: pressed ? 'translateY(1px) scale(0.99)' : 'scale(1)',
         transition: 'transform .12s ease, box-shadow .12s ease, background .12s ease',
         display: 'inline-flex',
         alignItems: 'center',
