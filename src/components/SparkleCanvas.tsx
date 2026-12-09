@@ -14,6 +14,7 @@ interface Particle {
   size: number
   hue: number
   saturation: number
+  lightness: number
 }
 
 
@@ -55,11 +56,15 @@ export default function SparkleCanvas({
       const speed = burst ? 1.5 + random() * 4 : 0.4 + random() * 1.2
 
       let hue: number, saturation: number
+      let lightness = 75
 
 						const colors = themes[theme].particleHues ?? []
 						const color = colors[Math.floor(Math.random() * colors.length)] ?? { hue: [0, 0], sat: [0, 0] }
 						hue = color.hue[0] + Math.random() * (color.hue[1] - color.hue[0])
 						saturation = color.sat[0] + Math.random() * (color.sat[1] - color.sat[0])
+      // shade spread when the theme's entries carry one (mono themes: the
+      // grey ramp IS the palette); colored themes keep the fixed 75
+      lightness = color.light ? color.light[0] + Math.random() * (color.light[1] - color.light[0]) : 75
 
       particlesRef.current.push({
         id: nextId++,
@@ -72,6 +77,7 @@ export default function SparkleCanvas({
         size: burst ? 3 + random() * 5 : 2 + random() * 3,
         hue,
         saturation,
+        lightness,
       })
     }
   }, [theme, burstCount, sprayCount])
@@ -113,8 +119,8 @@ export default function SparkleCanvas({
         const alpha = Math.max(0, p.life) ** 0.5
         const radius = p.size * (0.5 + p.life * 0.5)
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius)
-        grad.addColorStop(0, `hsla(${p.hue}, ${p.saturation}%, 75%, ${alpha})`)
-        grad.addColorStop(1, `hsla(${p.hue}, ${p.saturation}%, 60%, 0)`)
+        grad.addColorStop(0, `hsla(${p.hue}, ${p.saturation}%, ${p.lightness}%, ${alpha})`)
+        grad.addColorStop(1, `hsla(${p.hue}, ${p.saturation}%, ${Math.max(0, p.lightness - 15)}%, 0)`)
         ctx.beginPath()
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2)
         ctx.fillStyle = grad
