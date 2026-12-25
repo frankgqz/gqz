@@ -17,13 +17,13 @@
         if (theme === 'dark') theme = 'night';
         if (theme === 'sky') theme = 'bubble';
         if (theme === 'ink') theme = 'onigiri';
-        if (theme === 'matcha') theme = 'onsen';
+        if (theme === 'matcha' || theme === 'onsen') theme = 'resort';
         var themes = {
-          wood:   { bg: '#1a120b', text: '#f5e6d3', subtext: '#b8956a', accent: '#e59b4e' },
-          night:  { bg: '#131316', text: '#f1f4f8', subtext: '#959AA3', accent: 'hsl(225, 70%, 48%)' },
-          bubble: { bg: '#EAF6FF', text: '#2E4A6B', subtext: '#7FA8D6', accent: '#8ED0FF' },
-          onsen:  { bg: 'hsl(150, 16%, 92%)', text: 'hsl(152, 12%, 15%)', subtext: 'hsl(158, 15%, 35%)', accent: 'hsl(161, 58%, 45%)' }
-          onigiri:  { bg: '#FFFFFF', text: '#3A3A3C', subtext: '#8E8E93', accent: '#48484A' }
+          wood:   { bg: '#191510', text: '#F6E7D0', subtext: '#C9B392', accent: '#F2A126' },
+          night:  { bg: '#0A0811', text: '#E2E1E5', subtext: '#A7A3B8', accent: '#3C2786' },
+          bubble: { bg: '#EDF3FD', text: '#25354B', subtext: '#004AB3', accent: '#8BB9F8' },
+          resort: { bg: '#F3F6F5', text: '#162C24', subtext: '#125E41', accent: '#4DCB9B' },
+          onigiri:  { bg: '#FFFFFF', text: '#212121', subtext: '#39343D', accent: '#5A555E' }
         };
         if (!themes[theme]) return;
           var t = themes[theme];
