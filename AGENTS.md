@@ -15,7 +15,7 @@ re-read at session start, patch never rewrite). History: `git log`.
   to a SHA in package-lock.json. To change theme versions: `npm update
   @gqz/theme` on the host (or copy package files into
   `node_modules/@gqz/theme` + bump the lock SHA by hand — both work).
-- Theme keys: `wood 🍂 · night 🌙 · bubble 🫧 · resort 🏖 · onigiri 🍙` (2026-10-07 rename:
+- Theme keys: `wood 🍂 · night 🌙 · bubble 🫧 · hotsprings ♨️ · onigiri 🍙` (2026-10-07 rename:
   dark→night, sky→bubble — legacy cookie values mapped in index.html script
   AND in the package's storage.ts).
 - index.html inline script = no-flash pre-paint from cookie `gqz-theme`
