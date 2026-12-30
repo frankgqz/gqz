@@ -76,6 +76,7 @@ export default function App() {
           apps
         </p>
 
+        <Card title="432" onClick={makeAppClick('https://432.gqz.app')} />
         <Card title="Pickleball" onClick={makeAppClick('https://pickleball.gqz.app')} />
         <Card title="Shrine" onClick={makeAppClick('https://shrine.gqz.app')} />
         <Card title="Writing" onClick={makeAppClick('https://writing.gqz.app')} />
